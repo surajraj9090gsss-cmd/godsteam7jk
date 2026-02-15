@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GODS PANEL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 🩸 ITACHI DARK RED BACKGROUND */
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    background: radial-gradient(circle at center, #3b0000 0%, #120000 40%, #000 75%);
+    overflow:hidden;
+}
+
+/* 👁️ SHARINGAN PULSE */
+.sharingan{
+    position:absolute;
+    width:420px;
+    height:420px;
+    border-radius:50%;
+    background: radial-gradient(circle,
+        #ff0000 0%,
+        #8b0000 35%,
+        #300000 60%,
+        transparent 70%);
+    animation: pulse 4s infinite ease-in-out;
+    opacity:0.35;
+}
+
+@keyframes pulse{
+    0%{transform:scale(0.9); opacity:0.25}
+    50%{transform:scale(1.05); opacity:0.45}
+    100%{transform:scale(0.9); opacity:0.25}
+}
+
+/* 🐦 CROWS (ITACHI STYLE) */
+.crow{
+    position:absolute;
+    font-size:18px;
+    color:#000;
+    animation: fly 12s linear infinite;
+    opacity:0.9;
+}
+
+@keyframes fly{
+    from{transform:translateX(-10vw) translateY(100vh)}
+    to{transform:translateX(110vw) translateY(-20vh)}
+}
+
+/* MAIN PANEL */
+.container{
+    width:360px;
+    background:rgba(10,0,0,0.88);
+    backdrop-filter: blur(10px);
+    border-radius:18px;
+    padding:20px;
+    box-shadow:0 0 35px rgba(255,0,0,0.45);
+    position:relative;
+    z-index:10;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:15px;
+    letter-spacing:1px;
+    color:#ff3b3b;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.card{
+    background:#140000;
+    border-radius:14px;
+    padding:20px 10px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+    border:1px solid rgba(255,0,0,0.25);
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 0 20px rgba(255,0,0,0.7);
+}
+
+.icon{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.name{
+    font-size:14px;
+    letter-spacing:0.5px;
+}
+
+.admin-btn{
+    margin-top:18px;
+    width:100%;
+    padding:10px;
+    background:#ff2a2a;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+    color:#fff;
+}
+
+#adminPanel{
+    display:none;
+    margin-top:20px;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    margin:6px 0;
+    border-radius:8px;
+    border:none;
+    outline:none;
+}
+
+.save{
+    background:#ff5555;
+    border:none;
+    padding:10px;
+    width:100%;
+    margin-top:10px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SHARINGAN -->
+<div class="sharingan"></div>
+
+<!-- CROWS -->
+<div class="crow" style="left:5%;animation-delay:0s">🐦</div>
+<div class="crow" style="left:15%;animation-delay:3s">🐦</div>
+<div class="crow" style="left:35%;animation-delay:6s">🐦</div>
+<div class="crow" style="left:55%;animation-delay:2s">🐦</div>
+<div class="crow" style="left:75%;animation-delay:5s">🐦</div>
+
+<div class="container">
+    <h2>GODS PANEL</h2>
+
+    <div class="grid">
+        <div class="card" onclick="openLink(1)">
+            <div class="icon">🟢</div>
+            <div class="name">ESP LINE</div>
+        </div>
+        <div class="card" onclick="openLink(2)">
+            <div class="icon">🌐</div>
+            <div class="name">PROXY</div>
+        </div>
+        <div class="card" onclick="openLink(3)">
+            <div class="icon">⚡</div>
+            <div class="name">FAKE LAG</div>
+        </div>
+        <div class="card" onclick="openLink(4)">
+            <div class="icon">🎯</div>
+            <div class="name">MAJIC BULIT</div>
+        </div>
+    </div>
+
+    <button class="admin-btn" onclick="showAdmin()">ADMIN PANEL</button>
+
+    <div id="adminPanel">
+        <input type="password" id="adminPass" placeholder="Admin Password">
+        <input id="l1" placeholder="ESP LINE Link">
+        <input id="l2" placeholder="PROXY Link">
+        <input id="l3" placeholder="FAKE LAG Link">
+        <input id="l4" placeholder="MAJIC BULIT Link">
+        <button class="save" onclick="saveLinks()">SAVE LINKS</button>
+    </div>
+</div>
+
+<script>
+const ADMIN_PASSWORD = "8989SURAJ";
+
+let links = JSON.parse(localStorage.getItem("toolLinks")) || {
+  1:"https://www.mediafire.com/file/lplh4zrljqv4iht/OB52+HOLOGRAM+V20.zip/file",
+  2:"https://astutebetaserver.com/download/",
+  3:"https://www.mediafire.com/file/hsf6rx65nntpjd4/FAKE_LAG_%252B_HYPER_SPEED_%252B_TELEPORT_HACK_%25F0%259F%259A%2580_.apk/file",
+  4:"https://imgupscaler.ai/"
+};
+
+function openLink(id){ window.open(links[id], "_blank"); }
+function showAdmin(){ adminPanel.style.display="block"; }
+function saveLinks(){
+  if(adminPass.value!==ADMIN_PASSWORD){ alert("Wrong Password"); return; }
+  links[1]=l1.value||links[1];
+  links[2]=l2.value||links[2];
+  links[3]=l3.value||links[3];
+  links[4]=l4.value||links[4];
+  localStorage.setItem("toolLinks",JSON.stringify(links));
+  alert("Links Updated");
+}
+</script>
+
+</body>
+</html>
